@@ -1,0 +1,215 @@
+/* TaskItem.css */
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-item:hover {
+  border-color: rgba(108, 99, 255, 0.35);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Lifted appearance while the card is actively being dragged */
+.task-item--dragging {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0.95;
+  background: var(--color-surface-2);
+}
+
+/* Completed task — dimmed and struck-through */
+.task-item--completed {
+  opacity: 0.6;
+}
+
+.task-item--completed .task-title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* Overdue task — subtle red border accent */
+.task-item--overdue {
+  border-left: 3px solid var(--color-danger);
+}
+
+/* --- Drag Handle --- */
+.drag-handle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  color: var(--color-text-faint);
+  font-size: 1.1rem;
+  cursor: grab;
+  user-select: none;         /* prevent text selection while dragging */
+  transition: color var(--transition);
+  margin-top: 1px;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.task-item:hover .drag-handle {
+  color: var(--color-text-muted);
+}
+
+/* --- Custom Checkbox --- */
+.checkbox-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Hide the native checkbox visually but keep it accessible */
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+/* Show a checkmark when checked */
+.task-checkbox:checked + .checkbox-custom {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.task-checkbox:checked + .checkbox-custom::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.checkbox-wrapper:hover .checkbox-custom {
+  border-color: var(--color-primary);
+}
+
+/* --- Task Content --- */
+.task-content {
+  flex: 1;
+  min-width: 0; /* Allows long text to truncate properly */
+}
+
+.task-title {
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.task-description {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.task-due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+/* Red text for overdue due dates */
+.task-due-date--overdue {
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.overdue-badge {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid rgba(255, 92, 108, 0.25);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 7px;
+  border-radius: 99px;
+  margin-left: 4px;
+}
+
+/* --- Action Buttons --- */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+/* Reveal action buttons on row hover */
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.btn-action {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.btn-action:active { transform: scale(0.92); }
+
+.btn-edit:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.btn-delete:hover {
+  background: var(--color-danger-light);
+  border-color: var(--color-danger);
+}
+
+/* On mobile, always show action buttons */
+@media (max-width: 500px) {
+  .task-actions { opacity: 1; }
+}
